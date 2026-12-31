@@ -6,10 +6,12 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 function getRequestRole(endpoint, requestedRole) {
   if (requestedRole) return requestedRole;
   if (endpoint.startsWith("/api/client/")) return "client";
-  if (
-    endpoint.startsWith("/api/freelancer/") ||
-    endpoint.startsWith("/api/proposals/")
-  ) {
+  if (endpoint.startsWith("/api/freelancer/")) return "freelancer";
+  if (endpoint.startsWith("/api/proposals/project/")) {
+    return endpoint.endsWith("/mine") ? "freelancer" : "client";
+  }
+  if (/\/(accept|reject)$/.test(endpoint)) return "client";
+  if (endpoint.startsWith("/api/proposals/")) {
     return "freelancer";
   }
 

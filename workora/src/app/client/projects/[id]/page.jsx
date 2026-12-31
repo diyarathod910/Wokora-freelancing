@@ -112,7 +112,8 @@ export default function ProjectDetails({ params }) {
                 `/api/proposals/${proposalId}/${action}`,
                 {
                     method: "PATCH",
-                }
+                },
+                "client"
             );
 
             // Update the proposal immediately without refreshing the page.
@@ -190,7 +191,8 @@ export default function ProjectDetails({ params }) {
                 `/api/proposals/project/${projectId}`,
                 {
                     method: "GET",
-                }
+                },
+                "client"
             );
 
             const proposalList = Array.isArray(data)
