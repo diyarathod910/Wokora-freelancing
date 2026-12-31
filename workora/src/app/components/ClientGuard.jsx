@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { clientApi } from "../lib/api";
+import { getAuthSession } from "../lib/auth";
 
 export default function ClientGuard({ children }) {
   const router = useRouter();
@@ -11,7 +12,7 @@ export default function ClientGuard({ children }) {
 
   useEffect(() => {
     async function checkAccess() {
-      const token = localStorage.getItem("token");
+      const { token } = getAuthSession("client");
 
       if (!token) {
         router.replace("/login");
@@ -24,9 +25,6 @@ export default function ClientGuard({ children }) {
         setAuthorized(true);
       } catch (error) {
         console.error("Client authorization failed:", error.message);
-
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
 
         router.replace("/login");
       }

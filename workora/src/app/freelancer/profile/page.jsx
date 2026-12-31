@@ -27,6 +27,7 @@ import {
 
 import FreelancerNavbar from "../../components/FreelancerNavbar";
 import { clientApi } from "../../lib/api";
+import { clearAuthSession } from "../../lib/auth";
 
 const initialForm = {
     firstName: "",
@@ -321,8 +322,7 @@ export default function FreelancerProfile() {
 
     // Logout
     function handleLogout() {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        clearAuthSession("freelancer");
         router.push("/login");
     }
 

@@ -11,6 +11,7 @@ import {
   Check,
   MessageCircle,
 } from "lucide-react";
+import { saveAuthSession } from "../lib/auth";
 
 
 export default function LoginPage() {
@@ -48,14 +49,12 @@ export default function LoginPage() {
         return;
       }
 
-      // Save token and user information
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-
       if (data.user.role !== role) {
         alert(`This account is registered as a ${data.user.role}. Please select the correct role.`);
         return;
       }
+
+      saveAuthSession(role, data.token, data.user);
 
       // Redirect according to role
       if (data.user.role === "client") {

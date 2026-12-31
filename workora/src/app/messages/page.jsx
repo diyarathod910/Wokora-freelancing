@@ -12,6 +12,7 @@ import {
 import { clientApi } from "@/app/lib/api";
 import ChatBox from "@/app/components/chat/ChatBox";
 import ClientNavbar from "@/app/components/ClientNavbar";
+import { getAuthSession } from "@/app/lib/auth";
 
 export default function MessagesPage() {
     const router = useRouter();
@@ -30,7 +31,7 @@ export default function MessagesPage() {
                 setLoading(true);
                 setError("");
 
-                const result = await clientApi("/api/chat/my");
+                const result = await clientApi("/api/chat/my", {}, "client");
                 const list = result.conversations || [];
 
                 setConversations(list);
@@ -72,11 +73,7 @@ export default function MessagesPage() {
     };
 
     const getOtherPerson = (conversation) => {
-        let user = null;
-
-        try {
-            user = JSON.parse(localStorage.getItem("user") || "null");
-        } catch { }
+        const user = getAuthSession("client").user;
 
         const currentUserId = user?.id || user?._id;
         const clientId =
@@ -111,7 +108,7 @@ export default function MessagesPage() {
         setSelectedConversation(conversation);
 
         router.replace(
-            `/messages?conversation=${conversation._id}`,
+            `/messages?conversation=${conversation._id}&role=client`,
             { scroll: false }
         );
     };

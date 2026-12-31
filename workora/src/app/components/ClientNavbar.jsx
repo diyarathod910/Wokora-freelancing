@@ -14,6 +14,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { clearAuthSession } from "../lib/auth";
 
 export default function ClientNavbar({ active = "Dashboard" }) {
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -26,8 +27,7 @@ export default function ClientNavbar({ active = "Dashboard" }) {
   ];
 
   function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    clearAuthSession("client");
     router.push("/login");
   }
 

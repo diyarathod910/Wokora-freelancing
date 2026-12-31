@@ -10,6 +10,7 @@ import {
     MessageCircle,
 } from "lucide-react";
 import { clientApi } from "@/app/lib/api";
+import { getAuthSession } from "@/app/lib/auth";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -24,13 +25,7 @@ export default function ChatBox({ conversation,
 
     const bottomRef = useRef(null);
 
-    const currentUser = (() => {
-        try {
-            return JSON.parse(localStorage.getItem("user") || "null");
-        } catch {
-            return null;
-        }
-    })();
+    const currentUser = getAuthSession(currentUserRole).user;
 
     const currentUserId = currentUser?.id || currentUser?._id;
 
@@ -58,12 +53,14 @@ export default function ChatBox({ conversation,
                 setError("");
 
                 const result = await clientApi(
-                    `/api/chat/${conversation._id}/messages`
+                    `/api/chat/${conversation._id}/messages`,
+                    {},
+                    currentUserRole
                 );
 
                 setMessages(result.messages || []);
 
-                const token = localStorage.getItem("token");
+                const { token } = getAuthSession(currentUserRole);
 
                 activeSocket = io(API_URL, {
                     auth: { token },

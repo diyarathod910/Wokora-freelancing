@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { clearAuthSession } from "../lib/auth";
 import {
     LayoutDashboard,
     MessageCircle,
@@ -43,8 +44,7 @@ export default function FreelancerNavbar({ active = "Dashboard" }) {
     ];
 
     function handleLogout() {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        clearAuthSession("freelancer");
         router.push("/login");
     }
 

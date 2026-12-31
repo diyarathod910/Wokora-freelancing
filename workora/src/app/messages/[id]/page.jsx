@@ -8,6 +8,7 @@ import ClientNavbar from "../../components/ClientNavbar";
 import FreelancerNavbar from "../../components/FreelancerNavbar";
 import ChatBox from "../../components/chat/ChatBox";
 import { clientApi } from "../../lib/api";
+import { getActiveAuthRole, getAuthSession } from "../../lib/auth";
 
 export default function SingleChatPage() {
     const router = useRouter();
@@ -30,9 +31,14 @@ export default function SingleChatPage() {
 
                 const projectId = pathParts[pathParts.length - 1];
 
-                const user = JSON.parse(
-                    localStorage.getItem("user") || "null"
-                );
+                const requestedRole = new URLSearchParams(
+                    window.location.search
+                ).get("role");
+                const role =
+                    requestedRole === "client" || requestedRole === "freelancer"
+                        ? requestedRole
+                        : getActiveAuthRole();
+                const user = getAuthSession(role).user;
 
                 if (!user) {
                     router.push("/login");
@@ -43,7 +49,9 @@ export default function SingleChatPage() {
 
                 // Create or retrieve conversation using project ID
                 const result = await clientApi(
-                    `/api/chat/project/${projectId}`
+                    `/api/chat/project/${projectId}`,
+                    {},
+                    user.role
                 );
 
                 if (!result.conversation) {
@@ -89,7 +97,13 @@ export default function SingleChatPage() {
                     </div>
 
                     <button
-                        onClick={() => router.push("/messages")}
+                        onClick={() =>
+                            router.push(
+                                userRole === "freelancer"
+                                    ? "/freelancer/messages"
+                                    : "/messages"
+                            )
+                        }
                         className="rounded-xl border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-100"
                     >
                         Back to Messages
@@ -113,7 +127,13 @@ export default function SingleChatPage() {
                         </p>
 
                         <button
-                            onClick={() => router.push("/messages")}
+                            onClick={() =>
+                                router.push(
+                                    userRole === "freelancer"
+                                        ? "/freelancer/messages"
+                                        : "/messages"
+                                )
+                            }
                             className="mt-6 rounded-xl bg-[#2456A6] px-6 py-3 font-semibold text-white hover:bg-[#1D478C]"
                         >
                             View All Messages

@@ -733,7 +733,7 @@ export default function ProjectDetails({ params }) {
                                                         </span>
                                                     )}
                                                     <button
-                                                        onClick={() => router.push(`/messages/${project._id}`)}
+                                                        onClick={() => router.push(`/messages/${project._id}?role=client`)}
                                                         className="rounded-xl bg-[#2456A6] px-5 py-3 font-semibold text-white hover:bg-[#1D478C]"
                                                     >
                                                         Open Chat

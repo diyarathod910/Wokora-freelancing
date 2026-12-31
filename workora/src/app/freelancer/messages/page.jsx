@@ -30,7 +30,7 @@ export default function MessagesPage() {
                 setLoading(true);
                 setError("");
 
-                const result = await clientApi("/api/chat/my");
+                const result = await clientApi("/api/chat/my", {}, "freelancer");
                 const list = result.conversations || [];
 
                 setConversations(list);
@@ -101,7 +101,7 @@ export default function MessagesPage() {
         setSelectedConversation(conversation);
 
         router.replace(
-            `/messages?conversation=${conversation._id}`,
+            `/messages?conversation=${conversation._id}&role=freelancer`,
             { scroll: false }
         );
     };

@@ -22,6 +22,7 @@ import {
 
 import FreelancerNavbar from "../../components/FreelancerNavbar";
 import { clientApi } from "../../lib/api";
+import { getAuthSession } from "../../lib/auth";
 
 export default function FreelancerDashboard() {
     const [user, setUser] = useState(null);
@@ -40,15 +41,7 @@ export default function FreelancerDashboard() {
     const [loadingStats, setLoadingStats] = useState(true);
 
     useEffect(() => {
-        const savedUser = localStorage.getItem("user");
-
-        if (savedUser) {
-            try {
-                setUser(JSON.parse(savedUser));
-            } catch (error) {
-                console.error("Unable to read user information:", error);
-            }
-        }
+        setUser(getAuthSession("freelancer").user);
 
         fetchProjects();
         fetchOverviewStats();

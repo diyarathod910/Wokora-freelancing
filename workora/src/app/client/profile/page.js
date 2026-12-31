@@ -25,6 +25,7 @@ import {
 import Link from "next/link";
 import ClientNavbar from "../../components/ClientNavbar";
 import { clientApi } from "../../lib/api";
+import { clearAuthSession } from "../../lib/auth";
 
 const initialForm = {
     firstName: "",
@@ -347,8 +348,7 @@ export default function ClientProfile() {
     }
 
     function handleLogout() {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        clearAuthSession("client");
         router.push("/login");
     }
 
